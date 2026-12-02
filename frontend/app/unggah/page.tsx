@@ -16,7 +16,9 @@ export default function UploadPage() {
   const [small, setSmall] = useState(false); const [finished, setFinished] = useState<{text: string; review: boolean} | null>(null); const wasProcessing = useRef(false); const finishedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => { try { setSmall(localStorage.getItem(KUNCI_KECIL) === '1'); } catch {} return () => { if (finishedTimer.current) clearTimeout(finishedTimer.current); }; }, []);
   function toggleSmall() { setSmall(value => { try { localStorage.setItem(KUNCI_KECIL, value ? '' : '1'); } catch {} return !value; }); }
-  const refresh = useCallback(() => { if (token()) api<Document[]>('/documents').then(setDocs).catch(e => setError(e.message)); }, []);
+  // Antrean dibangun ulang dari dokumen yang masih diproses di server, supaya panel tidak hilang
+  // setelah laman dimuat ulang atau ditinggal (prosesnya sendiri tetap berjalan di server).
+  const refresh = useCallback(() => { if (token()) api<Document[]>('/documents').then(data => { setDocs(data); setQueue(items => { const known = new Set(items.map(item => item.id)); const restored = data.filter(doc => doc.status === 'diproses' && !known.has(doc.id)).map(doc => ({key: doc.id, name: doc.nama_berkas, id: doc.id, state: 'diproses'})); return restored.length ? [...items, ...restored] : items; }); }).catch(e => setError(e.message)); }, []);
   useEffect(refresh, [refresh]);
   const processing = queue.some(item => item.id && item.state === 'diproses');
   const remaining = queue.filter(item => item.state === 'diproses' || item.state === 'mengunggah').length;
