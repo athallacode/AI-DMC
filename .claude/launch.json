@@ -8,6 +8,12 @@
       "port": 8000
     },
     {
+      "name": "backend-lokal",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", "$env:DATABASE_URL = 'sqlite:///' + (Join-Path (Get-Location) 'data/demo-lokal.db').Replace('\\','/'); & ./backend/run-local.ps1"],
+      "port": 8000
+    },
+    {
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "frontend", "run", "dev"],

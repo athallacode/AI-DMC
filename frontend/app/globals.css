@@ -234,3 +234,44 @@ input,select,.select-wrap select,.archive-search input{height:44px}
 .draft-banner{background:var(--accent-soft);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .draft-banner div{display:flex;gap:8px}
 .draft-banner .secondary{background:var(--surface)}
+/* Arsip: dua model tampilan (Daftar dan Per kategori) dan ikon kategori */
+.archive-heading{align-items:flex-end;gap:16px;flex-wrap:wrap}.view-switch{flex-shrink:0}
+.name-cell{display:flex;align-items:center;gap:12px;min-width:0}.name-cell .document-link{display:block}
+.category-filter button svg{color:var(--ink-3)}.category-filter button[aria-pressed=true] svg{color:var(--ink-2)}
+.category-tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding:2px}.category-tabs::-webkit-scrollbar{display:none}
+.category-tabs button{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-2);font-size:14px;font-weight:500;transition:background 200ms var(--ease),color 200ms var(--ease)}
+.category-tabs button:hover{background:var(--fill)}.category-tabs button svg{color:var(--ink-3)}
+.category-tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-raised)}.category-tabs button[aria-selected=true] svg{color:var(--accent-brand)}
+.category-tabs .tab-count{min-width:20px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.category-tabs button.empty-tab:not([aria-selected=true]){color:var(--ink-3)}
+.category-heading{display:flex;align-items:center;gap:12px;margin:28px 0 16px}.category-heading h2{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin:0}.category-heading .results-count{margin:2px 0 0}
+.app-icon.small{width:44px;height:44px;border-radius:12px}
+.show-more{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px}
+.breadcrumb-kategori{display:inline-flex;align-items:center;gap:6px}.breadcrumb-kategori svg{color:var(--ink-3)}
+@media(max-width:760px){.archive-heading{align-items:flex-start}.view-switch{width:100%}.view-switch button{flex:1;justify-content:center;height:44px}.category-tabs{margin:12px -16px 0;padding:2px 16px}.category-heading{margin:20px 0 12px}.category-heading h2{font-size:18px}}
+/* Per kategori: tab kategori satu kelompok dengan pencarian di panel filter */
+.filter-toolbar .category-tabs{margin:0;padding:3px;gap:2px;background:var(--fill);border-radius:var(--radius-pill);align-self:flex-start;max-width:100%}
+.filter-toolbar .category-tabs button{height:38px;padding:0 14px}.filter-toolbar .category-tabs button:hover:not([aria-selected=true]){background:color-mix(in srgb,var(--surface) 50%,transparent)}
+@media(max-width:760px){.filter-toolbar .category-tabs{margin:0;padding:3px;align-self:stretch}.filter-toolbar .category-tabs button{height:44px}}
+/* Per kategori: satu kartu berisi pencarian, tab kategori, filter, judul kategori, dan tabel */
+.archive-flow{display:contents}
+.archive-panel{padding:0;overflow:hidden;border:0}
+.archive-panel .filter-toolbar{position:static;background:transparent;border:0;box-shadow:none;border-radius:0;padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.archive-panel>.error-message{margin:16px 20px 0}
+.archive-panel .category-heading{margin:0;padding:20px 20px 4px}
+.archive-panel .archive{border-radius:0;box-shadow:none;background:transparent}
+.archive-panel:has(.archive>.empty) .archive{background:transparent}
+@media(max-width:760px){.archive-panel .filter-toolbar{padding:16px 16px 12px}.archive-panel .category-heading{padding:16px 16px 4px}}
+/* Daftar: jumlah hasil di dalam kartu yang sama */
+.archive-panel>.results-count{margin:0;padding:16px 20px 4px}
+@media(max-width:760px){.archive-panel>.results-count{padding:12px 16px 4px}}
+.category-filter{scrollbar-width:none}.category-filter::-webkit-scrollbar{display:none}
+/* Layar sedang: kategori turun ke baris kedua daripada terpotong */
+@media(min-width:761px) and (max-width:1180px){.filter-toolbar .category-filter,.filter-toolbar .category-tabs{flex-wrap:wrap;overflow:visible;border-radius:var(--radius-lg)}}
+.category-filter .tab-count{min-width:16px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+/* Filter kategori di Daftar disamakan dengan tab Per kategori: ikon biru, ukuran, dan warna teks yang sama */
+.filter-toolbar .category-filter button{height:38px;padding:0 14px;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.filter-toolbar .category-filter button svg{color:var(--ink-3)}
+.filter-toolbar .category-filter button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-raised)}
+.filter-toolbar .category-filter button[aria-pressed=true] svg{color:var(--accent-brand)}
+@media(max-width:760px){.filter-toolbar .category-filter button{height:44px}}

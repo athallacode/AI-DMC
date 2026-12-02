@@ -7,6 +7,7 @@ import { Confidence, Empty, ErrorMessage, Preview, Status } from '@/components/u
 import { Correction } from '@/components/correction';
 import { API, api, date, Document, token } from '@/lib/api';
 import { judulDokumen } from '@/lib/format';
+import { kategori } from '@/lib/kategori';
 export default function VerificationPage() {
   const [docs,setDocs] = useState<Document[]>([]); const [error,setError] = useState(''); const [loading,setLoading] = useState(true); const [correction,setCorrection] = useState<Document | null>(null); const [pending,setPending] = useState<{id:string;action:string} | null>(null); const [sending,setSending] = useState(false); const [notice,setNotice] = useState(''); const timer = useRef<ReturnType<typeof setTimeout> | null>(null); const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Satu dokumen tampil penuh dalam satu waktu; antrean di samping untuk berpindah.
@@ -38,7 +39,7 @@ export default function VerificationPage() {
           <div className="document-heading"><h2>{judulDokumen(doc)}</h2></div>
           <p className="file-line"><span>{doc.nama_berkas}</span><Status status={doc.status} /></p>
           <Confidence value={doc.skor_keyakinan} needsReview={doc.status === 'menunggu_verifikasi'} />
-          <p className="breadcrumb">{[doc.kategori,doc.subkategori,doc.jenis].filter(Boolean).join(' › ') || 'Tidak ditemukan'}</p>
+          <p className="breadcrumb">{doc.kategori ? <>{(() => { const item = kategori(doc.kategori); return item ? <span className="breadcrumb-kategori"><item.Ikon size={16} aria-hidden="true" />{item.nama}</span> : doc.kategori; })()}{[doc.subkategori,doc.jenis].filter(Boolean).map(part => ` › ${part}`).join('')}</> : 'Tidak ditemukan'}</p>
           {doc.ringkasan && <p className="summary"><span>Ringkasan AI</span>{doc.ringkasan}</p>}
           {found.length > 0 && <dl className="metadata">{list(found)}</dl>}
           {missing.length > 0 && <><button className="text-button missing-toggle" aria-expanded={showMissing} onClick={() => setShowMissing(open => !open)}><ChevronDown size={16} aria-hidden="true" />{missing.length} data tidak ditemukan</button>{showMissing && <dl className="metadata missing-list">{list(missing)}</dl>}</>}
